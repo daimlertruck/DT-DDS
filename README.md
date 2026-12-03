@@ -31,15 +31,16 @@ It contains UI components, brand themes, examples and documentation.</div>
 `@dt-dds/react` uses CSS-IN-JS behind the scenes. You'll also need to add Emotion as a project dependency.
 
 ```bash
-yarn add @dt-dds/react @emotion/css @emotion/react @emotion/styled
+yarn add @dt-dds/react @dt-dds/fonts @dt-dds/icons @emotion/css @emotion/react @emotion/styled
 ```
 
 ## 🔨 Usage
 
-Import the DT-DDS global styles in the root component.
+Import the DT-DDS font and icon styles in the root component.
 
 ```tsx
-import '@dt-dds/react/index.css';
+import '@dt-dds/fonts/index.css';
+import '@dt-dds/icons/index.css';
 ```
 
 And wrap your code in a `ThemeProvider` component to make it available to all components.

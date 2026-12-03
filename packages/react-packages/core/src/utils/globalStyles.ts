@@ -1,8 +1,16 @@
-import emotionNormalize from 'emotion-normalize';
+import emotionNormalizeImport from 'emotion-normalize';
 
-import { css } from '@emotion/react';
+import { css, type SerializedStyles } from '@emotion/react';
 
 import { CustomTheme as Theme } from '@dt-dds/themes';
+
+type NormalizeImport = SerializedStyles | { default: SerializedStyles };
+
+// emotion-normalize is CommonJS: Node-native ESM imports its whole
+// exports object, `{ default: <styles> }`; bundlers unwrap it.
+const normalizeImport = emotionNormalizeImport as NormalizeImport;
+const emotionNormalize =
+  'default' in normalizeImport ? normalizeImport.default : normalizeImport;
 
 // Pass theme as argument
 export const globalStyles = (theme: Theme) => css`

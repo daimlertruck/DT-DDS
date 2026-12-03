@@ -8,7 +8,16 @@
     "directory": "packages/react-packages/message"
   },
   "exports": {
-    ".": "./dist/index.js"
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
   },
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -25,6 +34,7 @@
     "test:update:snapshot": "jest -u"
   },
   "dependencies": {
+    "@dt-dds/react-box": "1.0.0-beta.84",
     "@dt-dds/react-button": "1.0.0-beta.123",
     "@dt-dds/react-core": "1.0.0-beta.71",
     "@dt-dds/react-icon": "1.0.0-beta.79",
