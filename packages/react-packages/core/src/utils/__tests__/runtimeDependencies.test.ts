@@ -46,7 +46,7 @@ const importedPackages = new Set(
 
 // Mirrors `external` in tsup.config.ts: keep both in sync.
 const isTsupExternal = (name: string) =>
-  /@emotion.*/.test(name) || name === 'react';
+  /@emotion.*/.test(name) || name === 'react' || name === 'emotion-normalize';
 
 const externals = [...importedPackages].filter(isTsupExternal).sort();
 
