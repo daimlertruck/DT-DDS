@@ -1,5 +1,16 @@
 # @dt-dds/fonts
 
+## 1.0.0-beta.19
+
+### Major Changes
+
+- fix!: map exports to ESM and CJS builds
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/themes@1.0.0-beta.24
+
 ## 1.0.0-beta.18
 
 ### Patch Changes

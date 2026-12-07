@@ -1,5 +1,18 @@
 # @dt-ui/react-checkbox
 
+## 1.0.0-beta.82
+
+### Major Changes
+
+- fix!: map exports to ESM and CJS builds
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-core@1.0.0-beta.72
+  - @dt-dds/react-icon@1.0.0-beta.80
+  - @dt-dds/themes@1.0.0-beta.24
+
 ## 1.0.0-beta.81
 
 ### Patch Changes

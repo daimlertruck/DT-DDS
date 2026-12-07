@@ -1,5 +1,21 @@
 # @dt-ui/react-message
 
+## 1.0.0-beta.143
+
+### Major Changes
+
+- fix!: map exports to ESM and CJS builds
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-box@1.0.0-beta.85
+  - @dt-dds/react-button@1.0.0-beta.124
+  - @dt-dds/react-core@1.0.0-beta.72
+  - @dt-dds/react-icon@1.0.0-beta.80
+  - @dt-dds/react-typography@1.0.0-beta.65
+  - @dt-dds/themes@1.0.0-beta.24
+
 ## 1.0.0-beta.142
 
 ### Patch Changes

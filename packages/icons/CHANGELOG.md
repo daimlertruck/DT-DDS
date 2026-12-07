@@ -1,5 +1,11 @@
 # @dt-ui/icons
 
+## 1.0.0-beta.14
+
+### Major Changes
+
+- fix!: map exports to ESM and CJS builds
+
 ## 1.0.0-beta.13
 
 ### Patch Changes

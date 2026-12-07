@@ -1,5 +1,19 @@
 # @dt-ui/react-segmented-control
 
+## 1.0.0-beta.71
+
+### Major Changes
+
+- fix!: map exports to ESM and CJS builds
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-core@1.0.0-beta.72
+  - @dt-dds/react-icon@1.0.0-beta.80
+  - @dt-dds/react-tooltip@1.0.0-beta.88
+  - @dt-dds/themes@1.0.0-beta.24
+
 ## 1.0.0-beta.70
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@dt-dds/react-date-picker",
-  "version": "1.0.0-beta.129",
+  "version": "1.0.0-beta.130",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -34,11 +34,11 @@
     "test:update:snapshot": "jest -u"
   },
   "dependencies": {
-    "@dt-dds/react-core": "1.0.0-beta.71",
-    "@dt-dds/react-dropdown": "1.0.0-beta.123",
-    "@dt-dds/react-icon": "1.0.0-beta.79",
-    "@dt-dds/react-text-field": "1.0.0-beta.140",
-    "@dt-dds/themes": "1.0.0-beta.23",
+    "@dt-dds/react-core": "1.0.0-beta.72",
+    "@dt-dds/react-dropdown": "1.0.0-beta.124",
+    "@dt-dds/react-icon": "1.0.0-beta.80",
+    "@dt-dds/react-text-field": "1.0.0-beta.141",
+    "@dt-dds/themes": "1.0.0-beta.24",
     "react-day-picker": "9.11.1"
   },
   "devDependencies": {

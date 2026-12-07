@@ -1,6 +1,6 @@
 {
   "name": "@dt-dds/react-tabs",
-  "version": "1.0.0-beta.125",
+  "version": "1.0.0-beta.126",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -34,11 +34,11 @@
     "test:update:snapshot": "jest -u"
   },
   "dependencies": {
-    "@dt-dds/react-core": "1.0.0-beta.71",
-    "@dt-dds/react-icon": "1.0.0-beta.79",
-    "@dt-dds/react-icon-button": "1.0.0-beta.43",
-    "@dt-dds/react-box": "1.0.0-beta.84",
-    "@dt-dds/themes": "1.0.0-beta.23"
+    "@dt-dds/react-core": "1.0.0-beta.72",
+    "@dt-dds/react-icon": "1.0.0-beta.80",
+    "@dt-dds/react-icon-button": "1.0.0-beta.44",
+    "@dt-dds/react-box": "1.0.0-beta.85",
+    "@dt-dds/themes": "1.0.0-beta.24"
   },
   "devDependencies": {
     "@babel/core": "^7.22.9",

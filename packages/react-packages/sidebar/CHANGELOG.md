@@ -1,5 +1,21 @@
 # @dt-dds/react-sidebar
 
+## 1.0.0-beta.27
+
+### Major Changes
+
+- fix!: map exports to ESM and CJS builds
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-core@1.0.0-beta.72
+  - @dt-dds/react-icon@1.0.0-beta.80
+  - @dt-dds/react-icon-button@1.0.0-beta.44
+  - @dt-dds/react-tooltip@1.0.0-beta.88
+  - @dt-dds/react-typography@1.0.0-beta.65
+  - @dt-dds/themes@1.0.0-beta.24
+
 ## 1.0.0-beta.26
 
 ### Patch Changes
