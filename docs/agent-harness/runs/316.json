@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "issue": 316,
+  "lane": {
+    "lane": "2",
+    "name": "Full",
+    "decidedBy": "human (--lane)",
+    "confidence": 0.6
+  },
+  "base": "06bb64fa1b0adbed3fc0c563d4c6da10d59fc972",
+  "harness": {
+    "commit": "24b82431d199d46e58ce54ed167b95fef44937f5",
+    "dirty": false,
+    "claudeCode": [
+      "2.1.333"
+    ]
+  },
+  "started": "2026-12-09T11:56:20Z",
+  "handedOff": "2026-12-09T16:17:40Z",
+  "totals": {
+    "listUsd": 15.224597,
+    "reportedUsd": 15.224597,
+    "requests": 566,
+    "uncachedIn": 31595,
+    "cacheWrite": 1078867,
+    "cacheRead": 21725517,
+    "output": 334696,
+    "stageSeconds": 3340,
+    "toolCalls": 595
+  },
+  "stages": [
+    {
+      "stage": "gather-context",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "listUsd": 0.4037,
+      "reportedUsd": 0.4037,
+      "seconds": 128,
+      "requests": 47,
+      "uncachedIn": 2271,
+      "cacheWrite": 71096,
+      "cacheRead": 765578,
+      "output": 14486
+    },
+    {
+      "stage": "check-architecture",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "listUsd": 0.579634,
+      "reportedUsd": 0.579634,
+      "seconds": 109,
+      "requests": 20,
+      "uncachedIn": 2071,
+      "cacheWrite": 56928,
+      "cacheRead": 420648,
+      "output": 10129
+    },
+    {
+      "stage": "plan",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "listUsd": 6.46421,
+      "reportedUsd": 6.46421,
+      "seconds": 1636,
+      "requests": 127,
+      "uncachedIn": 6877,
+      "cacheWrite": 384877,
+      "cacheRead": 3787684,
+      "output": 187739
+    },
+    {
+      "stage": "implement",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "listUsd": 4.375078,
+      "reportedUsd": 4.375078,
+      "seconds": 823,
+      "requests": 228,
+      "uncachedIn": 5154,
+      "cacheWrite": 189122,
+      "cacheRead": 11084562,
+      "output": 59597
+    },
+    {
+      "stage": "verify",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "listUsd": 0.590965,
+      "reportedUsd": 0.590965,
+      "seconds": 208,
+      "requests": 62,
+      "uncachedIn": 3927,
+      "cacheWrite": 85653,
+      "cacheRead": 2081381,
+      "output": 16084
+    },
+    {
+      "stage": "review",
+      "models": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "listUsd": 2.670949,
+      "reportedUsd": 2.670949,
+      "seconds": 407,
+      "requests": 68,
+      "uncachedIn": 9499,
+      "cacheWrite": 255552,
+      "cacheRead": 3491752,
+      "output": 42863
+    },
+    {
+      "stage": "pr-draft",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "listUsd": 0.140061,
+      "reportedUsd": 0.140061,
+      "seconds": 29,
+      "requests": 14,
+      "uncachedIn": 1796,
+      "cacheWrite": 35639,
+      "cacheRead": 93912,
+      "output": 3798
+    }
+  ],
+  "gates": [
+    {
+      "gate": "G1",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 99
+    },
+    {
+      "gate": "G2",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 53
+    },
+    {
+      "gate": "G3",
+      "iteration": 1,
+      "decision": "revise",
+      "waitSeconds": 9237
+    },
+    {
+      "gate": "G3",
+      "iteration": 2,
+      "decision": "revise",
+      "waitSeconds": 185
+    },
+    {
+      "gate": "G3",
+      "iteration": 3,
+      "decision": "approve",
+      "waitSeconds": 634
+    },
+    {
+      "gate": "G4",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 728
+    },
+    {
+      "gate": "G5",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 472
+    },
+    {
+      "gate": "G6",
+      "iteration": 1,
+      "decision": "revise",
+      "waitSeconds": 602
+    },
+    {
+      "gate": "G6",
+      "iteration": 2,
+      "decision": "approve",
+      "waitSeconds": 184
+    },
+    {
+      "gate": "G7",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 134
+    }
+  ],
+  "humanActions": 2
+}
