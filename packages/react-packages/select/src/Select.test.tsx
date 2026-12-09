@@ -9,6 +9,23 @@ import { theme } from '@dt-dds/themes';
 import { SelectOption as SelectOptionRaw } from './components/SelectOption';
 import { SelectProps, Select as SelectRaw } from './Select';
 
+// React 19.1 changed the format of useId, which downshift uses for its
+// element ids; the snapshot test passes a fixed id instead
+let mockDownshiftId: string | undefined;
+
+jest.mock('downshift', () => {
+  const actual = jest.requireActual('downshift');
+  const useSelect = Object.assign(
+    (props: Record<string, unknown>) =>
+      actual.useSelect(
+        mockDownshiftId ? { id: mockDownshiftId, ...props } : props
+      ),
+    actual.useSelect
+  );
+
+  return { ...actual, useSelect };
+});
+
 type Item = {
   value: string;
   label: string;
@@ -177,10 +194,12 @@ const renderMultiSelect = (
 describe('<Select />', () => {
   afterEach(() => {
     jest.clearAllMocks();
+    mockDownshiftId = undefined;
   });
 
   describe('Single Select', () => {
     test('should render with correct styles', () => {
+      mockDownshiftId = 'downshift-:r0:';
       const { container } = renderSelect();
 
       expect(container).toMatchSnapshot();
