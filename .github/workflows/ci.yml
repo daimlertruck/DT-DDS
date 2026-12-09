@@ -139,6 +139,67 @@ jobs:
           name: sonar-coverage
           path: sonar-coverage/**
 
+  # Whether a PR changes what the React 19 tests cover. tests-react-19 skips otherwise; a
+  # job skipped by its if: counts as passed, so it can become a required check
+  react-19-paths:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'pull_request' }}
+    outputs:
+      changed: ${{ steps.paths.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed paths
+        id: paths
+        shell: bash
+        run: |
+          changed=$(git diff --name-only origin/main...HEAD)
+          covered=$(grep -E '^(packages/.+|\.github/workflows/ci\.yml|\.github/actions/yarn-node-install/.+|yarn\.lock|package\.json|turbo\.json)$' <<< "$changed" || true)
+          if [ -n "$covered" ]; then
+            echo 'Changed paths that the React 19 tests cover:'
+            echo "$covered"
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No change under packages/, .github/actions/yarn-node-install/ or to yarn.lock, package.json, turbo.json or ci.yml'
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          fi
+
+  # The package tests on React 19 (ADR-0011); the tests job stays on the React 18 of yarn.lock
+  tests-react-19:
+    runs-on: ubuntu-latest
+    needs: [lint, react-19-paths]
+    if: ${{ needs.react-19-paths.outputs.changed == 'true' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Root resolutions move every react and react-dom of the install to 19.x
+      - name: Use React 19
+        run: npm pkg set 'resolutions.react=^19.0.0' 'resolutions.react-dom=^19.0.0'
+
+      # The edited package.json needs a lockfile update; no node_modules cache, so a
+      # React 19 tree never reaches the other jobs
+      - name: Setup node and yarn
+        uses: './.github/actions/yarn-node-install'
+        with:
+          FROZEN_LOCKFILE: 'false'
+          NODE_MODULES_CACHE: 'false'
+
+      - name: Check React version
+        run: |
+          node -e "
+            const react = require('react/package.json').version;
+            const dom = require('react-dom/package.json').version;
+            console.log('react ' + react + ', react-dom ' + dom);
+            if (!react.startsWith('19.') || !dom.startsWith('19.')) process.exit(1);
+          "
+
+      - name: Run Tests
+        run: yarn test
+
   storybook-tests:
     runs-on: ubuntu-latest
     if: ${{ !contains(github.event.head_commit.message, 'chore(release):') }}

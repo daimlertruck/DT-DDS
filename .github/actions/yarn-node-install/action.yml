@@ -11,6 +11,14 @@ inputs:
     description: Persist the local turbo cache (.turbo/cache) between runs of the same job
     required: false
     default: 'false'
+  FROZEN_LOCKFILE:
+    description: Fail the install when yarn.lock needs an update
+    required: false
+    default: 'true'
+  NODE_MODULES_CACHE:
+    description: Restore and save the node_modules cache
+    required: false
+    default: 'true'
 
 runs:
   using: composite
@@ -31,6 +39,7 @@ runs:
     # Yarn v1 doesn't record workspace packages in yarn.lock, so the key also hashes every
     # package.json. Install always runs on top of the restored tree to relink workspace packages.
     - name: Restore node_modules cache
+      if: inputs.NODE_MODULES_CACHE == 'true'
       uses: actions/cache@v4
       with:
         path: |
@@ -42,7 +51,14 @@ runs:
 
     - name: Install dependencies
       shell: bash
-      run: yarn install --frozen-lockfile --non-interactive
+      env:
+        FROZEN_LOCKFILE: ${{ inputs.FROZEN_LOCKFILE }}
+      run: |
+        if [ "$FROZEN_LOCKFILE" = 'true' ]; then
+          yarn install --frozen-lockfile --non-interactive
+        else
+          yarn install --non-interactive
+        fi
 
     # Turbo hashes the task inputs (source files included), so a restored cache can't replay stale outputs
     - name: Restore turbo cache
