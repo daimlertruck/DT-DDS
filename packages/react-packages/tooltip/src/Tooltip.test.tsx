@@ -1,6 +1,7 @@
 import {
   fireEvent,
   render,
+  waitFor,
   waitForElementToBeRemoved,
 } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -78,7 +79,7 @@ describe('<Tooltip /> component', () => {
     });
 
     it('should hide the tooltip when focus leaves the container', async () => {
-      const { getByTestId } = render(
+      const { getByTestId, queryByTestId } = render(
         <>
           <ProvidedTooltip>
             <button>Trigger</button>
@@ -93,7 +94,11 @@ describe('<Tooltip /> component', () => {
 
       await userEvent.tab();
 
-      await waitForElementToBeRemoved(() => getByTestId('tooltip-content'));
+      // The tooltip hides after a 0 ms timeout, which can run before the
+      // tab resolves, so wait for it to be gone rather than for its removal
+      await waitFor(() =>
+        expect(queryByTestId('tooltip-content')).not.toBeInTheDocument()
+      );
     });
 
     it('should hide the tooltip when Escape is pressed', async () => {
