@@ -1,5 +1,12 @@
 # @dt-ui/react
 
+## 1.0.0-beta.384
+
+### Patch Changes
+
+- Updated dependencies [90a92a2]
+  - @dt-dds/react-app-header@1.0.0-beta.128
+
 ## 1.0.0-beta.383
 
 ### Patch Changes
