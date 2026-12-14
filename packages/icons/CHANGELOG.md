@@ -1,5 +1,11 @@
 # @dt-ui/icons
 
+## 1.0.0-beta.15
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
 ## 1.0.0-beta.14
 
 ### Major Changes

@@ -1,5 +1,20 @@
 # @dt-dds/react-app-header
 
+## 1.0.0-beta.129
+
+### Major Changes
+
+- 90a92a2: Versioning 1.0.0-beta.16 (correct version)
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-box@1.0.0-beta.86
+  - @dt-dds/react-core@1.0.0-beta.73
+  - @dt-dds/react-typography@1.0.0-beta.66
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.128
 
 ### Major Changes

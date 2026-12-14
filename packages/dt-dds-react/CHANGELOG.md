@@ -1,5 +1,60 @@
 # @dt-ui/react
 
+## 1.0.0-beta.385
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- chore(deps): bump @testing-library/react to 16
+- test(select): pin downshift ids in snapshot test
+- Updated dependencies
+- Updated dependencies [90a92a2]
+- Updated dependencies
+- Updated dependencies
+  - @dt-dds/react-tooltip@1.0.0-beta.89
+  - @dt-dds/react-avatar@1.0.0-beta.94
+  - @dt-dds/react-breadcrumb@1.0.0-beta.94
+  - @dt-dds/react-form@1.0.0-beta.76
+  - @dt-dds/react-pagination@1.0.0-beta.74
+  - @dt-dds/react-segmented-control@1.0.0-beta.72
+  - @dt-dds/react-select@1.0.0-beta.123
+  - @dt-dds/react-sidebar@1.0.0-beta.28
+  - @dt-dds/react-stepper@1.0.0-beta.77
+  - @dt-dds/react-tag@1.0.0-beta.86
+  - @dt-dds/react-text-area@1.0.0-beta.113
+  - @dt-dds/react-text-field@1.0.0-beta.142
+  - @dt-dds/react-date-picker@1.0.0-beta.131
+  - @dt-dds/react-app-header@1.0.0-beta.129
+  - @dt-dds/react-accordion@1.0.0-beta.81
+  - @dt-dds/react-backdrop@1.0.0-beta.78
+  - @dt-dds/react-box@1.0.0-beta.86
+  - @dt-dds/react-button@1.0.0-beta.125
+  - @dt-dds/react-card@1.0.0-beta.58
+  - @dt-dds/react-checkbox@1.0.0-beta.83
+  - @dt-dds/react-core@1.0.0-beta.73
+  - @dt-dds/react-divider@1.0.0-beta.74
+  - @dt-dds/react-drawer@1.0.0-beta.89
+  - @dt-dds/react-dropdown@1.0.0-beta.125
+  - @dt-dds/react-empty-state@1.0.0-beta.151
+  - @dt-dds/react-icon@1.0.0-beta.81
+  - @dt-dds/react-icon-button@1.0.0-beta.45
+  - @dt-dds/react-label-field@1.0.0-beta.79
+  - @dt-dds/react-link@1.0.0-beta.106
+  - @dt-dds/react-message@1.0.0-beta.144
+  - @dt-dds/react-modal@1.0.0-beta.129
+  - @dt-dds/react-progress-bar@1.0.0-beta.74
+  - @dt-dds/react-radio@1.0.0-beta.113
+  - @dt-dds/react-spinner@1.0.0-beta.130
+  - @dt-dds/react-table@1.0.0-beta.72
+  - @dt-dds/react-tabs@1.0.0-beta.127
+  - @dt-dds/react-toast@1.0.0-beta.145
+  - @dt-dds/react-toggle@1.0.0-beta.55
+  - @dt-dds/react-typography@1.0.0-beta.66
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.384
 
 ### Patch Changes

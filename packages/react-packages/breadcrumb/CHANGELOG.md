@@ -1,5 +1,21 @@
 # @dt-ui/react-breadcrumb
 
+## 1.0.0-beta.94
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- chore(deps): bump @testing-library/react to 16
+- Updated dependencies
+- Updated dependencies
+  - @dt-dds/react-tooltip@1.0.0-beta.89
+  - @dt-dds/react-core@1.0.0-beta.73
+  - @dt-dds/react-icon@1.0.0-beta.81
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.93
 
 ### Major Changes

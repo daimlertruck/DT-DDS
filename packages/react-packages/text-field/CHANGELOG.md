@@ -1,5 +1,25 @@
 # @dt-ui/react-text-field
 
+## 1.0.0-beta.142
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- chore(deps): bump @testing-library/react to 16
+- Updated dependencies
+- Updated dependencies
+  - @dt-dds/react-tooltip@1.0.0-beta.89
+  - @dt-dds/react-core@1.0.0-beta.73
+  - @dt-dds/react-icon@1.0.0-beta.81
+  - @dt-dds/react-icon-button@1.0.0-beta.45
+  - @dt-dds/react-label-field@1.0.0-beta.79
+  - @dt-dds/react-spinner@1.0.0-beta.130
+  - @dt-dds/react-typography@1.0.0-beta.66
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.141
 
 ### Major Changes

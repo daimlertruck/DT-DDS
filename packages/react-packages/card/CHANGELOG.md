@@ -1,5 +1,18 @@
 # @dt-ui/react-card
 
+## 1.0.0-beta.58
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-core@1.0.0-beta.73
+  - @dt-dds/react-typography@1.0.0-beta.66
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.57
 
 ### Major Changes

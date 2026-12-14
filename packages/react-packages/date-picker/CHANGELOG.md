@@ -1,5 +1,22 @@
 # @dt-ui/react-date-picker
 
+## 1.0.0-beta.131
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- chore(deps): bump @testing-library/react to 16
+- Updated dependencies
+- Updated dependencies
+  - @dt-dds/react-text-field@1.0.0-beta.142
+  - @dt-dds/react-core@1.0.0-beta.73
+  - @dt-dds/react-dropdown@1.0.0-beta.125
+  - @dt-dds/react-icon@1.0.0-beta.81
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.130
 
 ### Major Changes

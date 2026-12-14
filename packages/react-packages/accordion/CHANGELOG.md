@@ -1,5 +1,19 @@
 # @dt-ui/react-accordion
 
+## 1.0.0-beta.81
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-core@1.0.0-beta.73
+  - @dt-dds/react-divider@1.0.0-beta.74
+  - @dt-dds/react-icon@1.0.0-beta.81
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.80
 
 ### Major Changes

@@ -1,5 +1,18 @@
 # @dt-ui/react-progress-bar
 
+## 1.0.0-beta.74
+
+### Major Changes
+
+- feat!: support React 18 and 19, drop React 17
+
+### Patch Changes
+
+- Updated dependencies
+  - @dt-dds/react-icon@1.0.0-beta.81
+  - @dt-dds/react-typography@1.0.0-beta.66
+  - @dt-dds/themes@1.0.0-beta.25
+
 ## 1.0.0-beta.73
 
 ### Major Changes
