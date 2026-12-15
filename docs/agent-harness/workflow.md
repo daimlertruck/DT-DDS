@@ -80,11 +80,12 @@ Developer Mode): the skill links in `.claude/skills/` and `scripts/AGENTS.md` ar
 
 ## Stop and resume
 
-| You want to                                                  | Do                                                                                                                                                                              |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pause at a gate                                              | Reply `stop`.                                                                                                                                                                   |
-| Resume after `stop`, an interrupt (Ctrl-C) or a failed check | Start the run again with the same command (`/ds-run-pipeline <N>` or `node agent-harness/scripts/run.mts <N>`). Approved steps are skipped and the pending gate is shown again. |
-| Start the issue over, or run it again after G7               | Add `--fresh`. The earlier work dir moves to `.local/agent-harness/work/<N>.<UTC time>`.                                                                                        |
+| You want to                                                  | Do                                                                                                                                                                                                               |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pause at a gate                                              | Reply `stop`.                                                                                                                                                                                                    |
+| Resume after `stop`, an interrupt (Ctrl-C) or a failed check | Start the run again with the same command (`/ds-run-pipeline <N>` or `node agent-harness/scripts/run.mts <N>`), in the checkout that started it. Approved steps are skipped and the pending gate is shown again. |
+| Resume, answer or close a run from another worktree          | Add `--root <path>` with the path of the checkout that started the run. The run state stays there, and `run.mts` names that checkout when it refuses.                                                            |
+| Start the issue over, or run it again after G7               | Add `--fresh`. The earlier work dir moves to `.local/agent-harness/work/<N>.<UTC time>`.                                                                                                                         |
 
 ## Lanes and gates
 

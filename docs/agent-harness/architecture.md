@@ -29,11 +29,18 @@ suites (`*.integration.test.mts`).
 pipeline stages are denied the files the runner owns there
 ([Enforcement layers](#enforcement-layers)).
 
+Each checkout has its own `.local/`, and a git worktree starts without one. A run is resumed,
+answered and closed in the checkout that started it; from another checkout, `run.mts` refuses and
+names that checkout. `.local/` is never copied or linked into a worktree: a copy splits a run's
+ledger and can carry a live run lock, and a link makes that lock global, so only one run could be
+active at a time across the checkouts.
+
 ## Execution flow
 
-1. `run.mts <N>` checks that no other run is active, runs the preflight (the issue is claimed,
-   `check-hooks.mts` passes, `CLAUDE_CODE_SUBAGENT_MODEL` is unset) and picks the lane from the
-   issue (`runner/lane.mts`; a model call may only raise it).
+1. `run.mts <N>` checks that no other run is active and that no other checkout holds the issue's
+   run, runs the preflight (the issue is claimed, `check-hooks.mts` passes,
+   `CLAUDE_CODE_SUBAGENT_MODEL` is unset) and picks the lane from the issue (`runner/lane.mts`; a
+   model call may only raise it).
 2. For each step of the lane, the runner writes the run file
    (`.local/agent-harness/work/.active-run.json`: the step and its tool-call cap), runs the health
    checks before the first branch step, and starts one session: `claude -p` with
