@@ -2,12 +2,13 @@
 // paths. The store holds what changes (run state, lane record, summary, steps) as one value; every
 // change is a pure function of the current value, and the store owns the files it is saved to.
 
-import { rmSync } from 'node:fs';
+import { existsSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { activeRunOf } from './checks.mts';
 import { writeJson } from './io.mts';
 import { finishedSummary } from './state.mts';
+import { otherCheckoutsOf } from '../lib/checkouts.mts';
 import { WORK_DIR } from '../records/run-records.mts';
 
 import type { HarnessAdapter } from './adapter.mts';
@@ -40,6 +41,13 @@ export const pathsOf = (root: string, id: string): RunPaths => {
     agentsPath: join(WORK_DIR, id, 'agents.json'),
   };
 };
+
+// Another checkout of the repo whose work dir holds run state for this id: a run started there is
+// resumed and closed there.
+export const checkoutWithRunOf = (root: string, id: string): string | null =>
+  otherCheckoutsOf(root).find((checkout) =>
+    existsSync(pathsOf(checkout, id).statePath)
+  ) ?? null;
 
 export interface RunContext {
   readonly options: RunOptions;

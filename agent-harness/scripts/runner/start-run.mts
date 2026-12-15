@@ -1,5 +1,6 @@
-// Before the first step: one run at a time, a finished run is not rerun, preflight, the issue, the
-// lane (no model call with --lane; the classifier's cost counts toward the run), the Base line.
+// Before the first step: one run at a time, a run held by another checkout is resumed there, a
+// finished run is not rerun, preflight, the issue, the lane (no model call with --lane; the
+// classifier's cost counts toward the run), the Base line.
 
 import { spawnSync } from 'node:child_process';
 import {
@@ -11,6 +12,7 @@ import {
 } from 'node:fs';
 import { relative, resolve } from 'node:path';
 
+import { checkoutWithRunOf } from './context.mts';
 import { Stop } from './errors.mts';
 import {
   compactNow,
@@ -33,6 +35,7 @@ import {
   type RunState,
 } from './state.mts';
 import { withBase } from './texts.mts';
+import { shellWord } from '../lib/shell.mts';
 import {
   WORK_DIR,
   withDispatchRows,
@@ -60,6 +63,27 @@ const checkRunLogLayout = (root: string, runLogPath: string): void => {
       )}. Move that work dir aside (it is an older run's record) and start again.`
     );
   }
+};
+
+// A run is resumed and closed in the checkout that started it; --fresh starts a new one here anyway.
+const checkRunElsewhere = (options: RunOptions, statePath: string): void => {
+  if (options.fresh || existsSync(statePath)) return;
+  const { root, id } = options;
+  const elsewhere = checkoutWithRunOf(root, id);
+  if (elsewhere === null) return;
+  throw options.decide === null
+    ? new Stop(
+        1,
+        `issue ${id} has a run in another checkout (${elsewhere}): pass --root ${shellWord(
+          elsewhere
+        )} to resume or close it, or --fresh to start a new run here`
+      )
+    : new Stop(
+        2,
+        `no gate is pending for ${id} in this checkout; its run is in ${elsewhere}: pass the same reply with --root ${shellWord(
+          elsewhere
+        )}`
+      );
 };
 
 // The issue, where every brief tells the stage to read it.
@@ -118,6 +142,7 @@ export const startRun = (
       `--fresh: moved ${relative(root, workDir)} to ${relative(root, aside)}`
     );
   }
+  checkRunElsewhere(options, statePath);
   const saved = runStateFrom(
     existsSync(statePath) ? readJsonFile(statePath) : undefined,
     compactNow()

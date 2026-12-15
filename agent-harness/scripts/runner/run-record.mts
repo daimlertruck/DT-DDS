@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { pathsOf } from './context.mts';
+import { checkoutWithRunOf, pathsOf } from './context.mts';
 import { Stop } from './errors.mts';
 import { git, harnessOf, readJsonFile, say } from './io.mts';
 import { isLaneChoice, runStateFrom, type LaneChoice } from './state.mts';
@@ -134,6 +134,15 @@ export const closeOut = (
   const state = existsSync(statePath)
     ? runStateFrom(readJsonFile(statePath), '?')
     : null;
+  const elsewhere = state === null ? checkoutWithRunOf(root, id) : null;
+  if (elsewhere !== null) {
+    throw new Stop(
+      1,
+      `--close: no run state for ${id} in this checkout; its run is in ${elsewhere}: pass --root ${shellWord(
+        elsewhere
+      )}`
+    );
+  }
   if (!/^handed off/.test(state?.outcome ?? '')) {
     const where = state?.pending
       ? `pending at ${state.pending.gate}`

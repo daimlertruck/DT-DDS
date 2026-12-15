@@ -58,7 +58,10 @@ run `node agent-harness/scripts/run.mts <N>` in a terminal and answer the gates 
    The reply is the human's own text, whole: every word, line break and typo. When the human asks
    about the artifact instead, answer from the files, then relay the gate again. Exit 2
    `reply refused`: show the reason and the reply as received, and relay the gate again (nothing
-   was recorded; the gate stays pending). After `--decide`, continue at step 4's exit handling.
+   was recorded; the gate stays pending). Exit 2 `its run is in <path>`: the run lives in another
+   checkout and nothing was recorded; show the message, and send the same reply with
+   `--root <path>` once the human confirms it answers that run's gate. After `--decide`, continue
+   at step 4's exit handling.
 
 ## Close a run
 
@@ -69,11 +72,14 @@ started with.
 
 ## What run.mts enforces
 
-- **Start:** one run per checkout (a run file whose `pid` is gone is stale and removed). Preflight
-  refuses unless `CLAUDE_CODE_SUBAGENT_MODEL` is unset, `node agent-harness/hooks/check-hooks.mts` passes,
-  and the issue is open and claimed. The environment health checks (lockfile, clean tree, frozen
-  install, `check-pkg-deps`) run just before the first step that writes the branch, not at intake.
-  Every session runs in `dontAsk` with a per-step allowlist; the gate lists any permission denials.
+- **Start:** one run per checkout (a run file whose `pid` is gone is stale and removed). A run is
+  resumed, answered and closed in the checkout that started it: when another checkout of the repo
+  holds its run state, a start, `--decide` or `--close` here is refused with that checkout's path
+  (`--fresh` starts a new run here anyway). Preflight refuses unless `CLAUDE_CODE_SUBAGENT_MODEL`
+  is unset, `node agent-harness/hooks/check-hooks.mts` passes, and the issue is open and claimed.
+  The environment health checks (lockfile, clean tree, frozen install, `check-pkg-deps`) run just
+  before the first step that writes the branch, not at intake. Every session runs in `dontAsk`
+  with a per-step allowlist; the gate lists any permission denials.
 - **Gates:** the stage writes `gate-summary.md` (≤ 10 lines), which run.mts shows and snapshots with
   the artifact; a decided gate gets a Gate decisions row, echoed as `recorded at <gate>: …`. An
   approval with text (answers to a stage's question, consent) is written to `intake-decisions.md`,

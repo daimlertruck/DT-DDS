@@ -24,7 +24,8 @@
 //   --decide      the human's reply to the pending gate, passed on verbatim; then as --no-wait. Refused
 //                 (exit 2, nothing recorded, the gate stays pending) when no gate is pending or the reply
 //                 is not an acceptable decision. Not with --dry or --fresh.
-// Order: active-run check → preflight → issue → lane (no model call with --lane) → Base line → steps.
+// Order: active-run check → other-checkout check → preflight → issue → lane (no model call with
+// --lane) → Base line → steps.
 // Gate replies: approve · revise: <instruction> (re-run this step) · loop: <instruction> (G4–G7: back
 // to implement) · lane:<0|1|2|escalate> · stop. Only a `PASS` status can be approved. A Lane 0 or G1
 // gate that names Ask-first paths needs `approve; consent: <path> (<name>, maintainer)` per path. Run
