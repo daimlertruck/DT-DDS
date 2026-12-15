@@ -11,6 +11,7 @@ import {
 } from 'node:child_process';
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -27,6 +28,7 @@ import {
   CLAUDE_RESULT,
   GIT_ENV,
   createGitRepo,
+  git,
 } from '../scripts/lib/test-support.mts';
 import { tableUnder, type TableRow } from '../scripts/records/run-records.mts';
 import { type ActiveRun } from '../scripts/runner/checks.mts';
@@ -99,6 +101,20 @@ export const setup = ({
     '/.local/\n/agent-harness/\n/.agents/\nissue-fixture.json\n'
   );
   return root;
+};
+
+// A linked worktree of a setup() repo, with the untracked harness files run.mts reads there too.
+export const linkedCheckout = (root: string): string => {
+  const path = join(mkdtempSync(join(tmpdir(), 'checkout-')), 'linked');
+  git(root, 'worktree', 'add', '-q', '-b', 'linked', path);
+  cpSync(join(root, 'agent-harness'), join(path, 'agent-harness'), {
+    recursive: true,
+  });
+  copyFileSync(
+    join(root, 'issue-fixture.json'),
+    join(path, 'issue-fixture.json')
+  );
+  return path;
 };
 
 export const withHealthChecks = (root: string, healthChecks: unknown): void => {
