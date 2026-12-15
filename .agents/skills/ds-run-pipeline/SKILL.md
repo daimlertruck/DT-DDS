@@ -198,9 +198,11 @@ record (below) keeps what the human saw and decided, for evaluating the pipeline
   PR's outcome, read from GitHub. Logs, scripts and sandboxes are never copied. It is
   non-destructive: run it at hand-off and again after the merge to fill the outcome. Labels written
   by hand in `record.json` survive a re-run; a copy that differs from the work dir is refused
-  without `--force`. The records dir defaults to `.local/agent-harness/runs/` (local and gitignored) and is
-  never under `.local/agent-harness/work/`. What the team shares is the committed `docs/agent-harness/runs/<N>.json` and
-  the issue comment: numbers and decision kinds only, never the text of a reply.
+  without `--force`. The records dir defaults to the main checkout's `.local/agent-harness/runs/`,
+  from a linked worktree too (local and gitignored), and is never under `.local/agent-harness/work/`.
+  In a bare repository, or when git cannot list the checkouts, it stays in the current checkout.
+  What the team shares is the committed `docs/agent-harness/runs/<N>.json` and the issue comment:
+  numbers and decision kinds only, never the text of a reply.
 - **`prune-work.mts <N>`** only reads GitHub. It refuses unless every PR that closes #N
   (`Closes #N`) is merged, fails closed if GitHub is unreadable, and refuses unless the record holds
   every recordable file with the same hash. The dry run prints what it would delete and the bytes

@@ -10,6 +10,7 @@ import { pathsOf } from './context.mts';
 import { Stop } from './errors.mts';
 import { git, harnessOf, readJsonFile, say } from './io.mts';
 import { isLaneChoice, runStateFrom, type LaneChoice } from './state.mts';
+import { shellWord } from '../lib/shell.mts';
 import {
   commentOf,
   pullRequestOutcomeOf,
@@ -18,7 +19,7 @@ import {
   runFilePathOf,
   type RunFile,
 } from '../records/run-file.mts';
-import { DEFAULT_RECORDS_DIR } from '../records/run-records.mts';
+import { recordsRootOf, shownPath } from '../records/run-records.mts';
 
 const SCRIPTS = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -108,7 +109,7 @@ const writeIssueComment = (
   id: string,
   runId: string
 ): string | null => {
-  const recordDir = join(root, DEFAULT_RECORDS_DIR, id);
+  const recordDir = join(recordsRootOf(root, undefined), id);
   const recordPath = join(recordDir, 'record.json');
   const lanePath = pathsOf(root, id).lanePath;
   if (!existsSync(recordPath) || !existsSync(lanePath)) return null;
@@ -121,7 +122,7 @@ const writeIssueComment = (
   );
   const commentPath = join(recordDir, 'issue-comment.md');
   writeFileSync(commentPath, comment);
-  return relative(root, commentPath);
+  return shownPath(root, commentPath);
 };
 
 // After the merge: record, then prune (both scripts refuse what they must; GitHub is only read).
@@ -163,7 +164,9 @@ export const closeOut = (
   if (pruned !== 0) return pruned;
   if (comment !== null) {
     say(
-      `Post the run record on the issue: gh issue comment ${id} --repo daimlertruck/DT-DDS --body-file ${comment}`
+      `Post the run record on the issue: gh issue comment ${id} --repo daimlertruck/DT-DDS --body-file ${shellWord(
+        comment
+      )}`
     );
   }
   return 0;

@@ -5,7 +5,8 @@
 //   PR-<n>:    PR work dir .local/agent-harness/work/PR-<n>/ (ds-resolve-pr-comments), checked against PR #n
 //   default:   dry run — print the plan and the bytes it would free, change nothing
 //   --apply:   delete the work dir
-//   --records: where record-run.mts wrote the record (default .local/agent-harness/runs)
+//   --records: where record-run.mts wrote the record, relative to the root (default: the main
+//              checkout's .local/agent-harness/runs, from a linked worktree too)
 // Exit 0 done or dry run · 1 refused (PR open or unmerged, none linked, GitHub unreadable, no record,
 // a file missing from the record or differing from its copy, no such dir) ·
 // 2 usage.
@@ -19,18 +20,19 @@ import {
   realpathSync,
   rmSync,
 } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  DEFAULT_RECORDS_DIR,
   ID_PATTERN,
   WORK_DIR,
   filesUnder,
   isDirectory,
   isInside,
   recordableFiles,
+  recordsRootOf,
   sha256,
+  shownPath,
   type RecordableFile,
 } from './run-records.mts';
 import { isRecord, type JsonObject } from '../lib/json.mts';
@@ -158,7 +160,7 @@ const main = (args: readonly string[]): void => {
     (arg, index) =>
       !arg.startsWith('--') && !VALUE_FLAGS.includes(args[index - 1] ?? '')
   );
-  const rel = (path: string): string => relative(root, path);
+  const rel = (path: string): string => shownPath(root, path);
 
   const gh = (ghArgs: readonly string[]): unknown => {
     const result = spawnSync('gh', ghArgs, { encoding: 'utf8' });
@@ -218,10 +220,7 @@ const main = (args: readonly string[]): void => {
   if (!match || id === undefined) return stop(2, USAGE);
 
   const [, issueNumber, prNumber = ''] = match;
-  const recordsRoot = resolve(
-    root,
-    valueOf('--records') ?? DEFAULT_RECORDS_DIR
-  );
+  const recordsRoot = recordsRootOf(root, valueOf('--records'));
   if (isInside(recordsRoot, join(root, WORK_DIR))) {
     stop(
       2,

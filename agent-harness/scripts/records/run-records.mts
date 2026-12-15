@@ -5,10 +5,12 @@
 
 import { createHash } from 'node:crypto';
 import { lstatSync, readdirSync, readFileSync, type Stats } from 'node:fs';
-import { join, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
+
+import { mainCheckoutOf } from '../lib/checkouts.mts';
 
 export const WORK_DIR = '.local/agent-harness/work';
-export const DEFAULT_RECORDS_DIR = '.local/agent-harness/runs';
+const DEFAULT_RECORDS_DIR = '.local/agent-harness/runs';
 export const ID_PATTERN = /^(?:(\d+)|PR-(\d+))$/;
 
 export const CORE_REPORTS: readonly string[] = [
@@ -53,6 +55,20 @@ export const isDirectory = (path: string): boolean =>
   Boolean(lstatOrNull(path)?.isDirectory());
 export const isInside = (path: string, dir: string): boolean =>
   path === dir || path.startsWith(`${dir}${sep}`);
+
+// Records outlive the checkout: by default they go to the main checkout, from a linked worktree too.
+// A --records dir is relative to the root.
+export const recordsRootOf = (
+  root: string,
+  records: string | undefined
+): string =>
+  records === undefined
+    ? join(mainCheckoutOf(root), DEFAULT_RECORDS_DIR)
+    : resolve(root, records);
+
+// A path as printed: relative inside the root, absolute outside it.
+export const shownPath = (root: string, path: string): string =>
+  isInside(path, root) ? relative(root, path) : path;
 
 export const sha256 = (path: string): string =>
   createHash('sha256').update(readFileSync(path)).digest('hex');

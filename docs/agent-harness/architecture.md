@@ -20,7 +20,7 @@ gate. Keep it that size. A new mechanism needs a current problem it solves.
 | `agent-harness/tests/`     | Tests that span modules: `run.mts` end to end with a fake `claude`, the real `claude` CLI against a scripted model                                                            | yes     |
 | `agent-harness/evals/`     | Real-model behavioural evals (paid, human-run)                                                                                                                                | yes     |
 | `docs/agent-harness/`      | This documentation, and `runs/`: one record per pipeline run, committed with its PR                                                                                           | yes     |
-| `.local/agent-harness/`    | Run state and work dirs (`work/<N>/`), local run records (`runs/<N>/`), eval reports                                                                                          | no      |
+| `.local/agent-harness/`    | Run state and work dirs (`work/<N>/`), local run records (`runs/<N>/`, in the main checkout), eval reports                                                                    | no      |
 
 Unit tests sit next to the module they test (`*.test.mts`); `tests/` holds only the cross-module
 suites (`*.integration.test.mts`).
@@ -47,8 +47,8 @@ pipeline stages are denied the files the runner owns there
 4. At the gate, the human's reply decides: next step, the same step again, back to implement, a
    lane change or a stop. The decision and its effects are written to the work dir.
 5. At G7 the runner commits the run record (`docs/agent-harness/runs/<N>.json`) and the human pushes
-   and opens the PR. After the merge, `run.mts <N> --close` records the run locally and deletes its
-   work dir.
+   and opens the PR. After the merge, `run.mts <N> --close` records the run locally, in the main
+   checkout's `.local/agent-harness/runs/<N>/`, and deletes its work dir.
 
 ## Enforcement layers
 

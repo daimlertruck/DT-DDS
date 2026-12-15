@@ -24,8 +24,11 @@ their tests and evals. Contributors use it through the [runbook](../docs/agent-h
 
 Claude Code registers the hooks in `.claude/settings.json` (every session),
 `.claude/pipeline.settings.json` (pipeline stages) and the reviewer agents' frontmatter in
-`.claude/agents/` (`guard-reviewer`). Skills live in `.agents/skills/`. Run state and local records go
-to `.local/agent-harness/` (gitignored).
+`.claude/agents/` (`guard-reviewer`). Skills live in `.agents/skills/`. Run state goes to
+`.local/agent-harness/` in the checkout that runs the pipeline, and local run records to the main
+checkout's `.local/agent-harness/runs/`, from a linked worktree too (both gitignored). In a bare
+repository, which has no main checkout, and when git cannot list the checkouts, records stay in the
+current checkout.
 
 ## Commands
 

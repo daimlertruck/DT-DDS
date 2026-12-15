@@ -4,7 +4,8 @@
 //   default:   dry run — print the plan, change nothing
 //   --apply:   copy the files and write record.json; re-run after the merge to fill the outcome
 //   --force:   replace a copy whose content differs from the work dir (refused otherwise)
-//   --records: where records live (default .local/agent-harness/runs); never under .local/agent-harness/work
+//   --records: where records live, relative to the root (default: the main checkout's
+//              .local/agent-harness/runs, from a linked worktree too); never under .local/agent-harness/work
 // Exit 0 done or dry run · 1 refused (differing copy, GitHub unreadable, no such dir, bad record.json)
 // · 2 usage. GitHub is only read (one GraphQL query). Nothing is committed or pushed.
 
@@ -18,7 +19,7 @@ import {
   realpathSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -39,14 +40,15 @@ import {
 } from './record-copies.mts';
 import { BANNER, countsOf, recordOf } from './record-json.mts';
 import {
-  DEFAULT_RECORDS_DIR,
   ID_PATTERN,
   WORK_DIR,
   filesUnder,
   isDirectory,
   isInside,
   recordableFiles,
+  recordsRootOf,
   sha256,
+  shownPath,
 } from './run-records.mts';
 import { isRecord } from '../lib/json.mts';
 
@@ -111,7 +113,7 @@ const main = (args: readonly string[]): void => {
     (arg, index) =>
       !arg.startsWith('--') && !VALUE_FLAGS.includes(args[index - 1] ?? '')
   );
-  const rel = (path: string): string => relative(root, path);
+  const rel = (path: string): string => shownPath(root, path);
 
   const [id] = positional;
   const match =
@@ -119,10 +121,7 @@ const main = (args: readonly string[]): void => {
   if (!match || id === undefined) return stop(2, USAGE);
   const [, issueNumber, prNumber] = match;
 
-  const recordsRoot = resolve(
-    root,
-    valueOf('--records') ?? DEFAULT_RECORDS_DIR
-  );
+  const recordsRoot = recordsRootOf(root, valueOf('--records'));
   if (isInside(recordsRoot, join(root, WORK_DIR))) {
     stop(
       2,
