@@ -1,0 +1,6 @@
+var b=Object.defineProperty;var i=(r,s)=>b(r,"name",{value:s,configurable:!0});import{n as u}from"./rolldown-runtime-U5DCo86l.js";import{n as c}from"./src-D7iOcnp4.js";import{t as p}from"./jsx-runtime-BC8B5N_x.js";import{t as T}from"./icon-DjIH9wog.js";import{At as d,Et as f,Ot as _,kt as e}from"./iframe-DgafIk4U.js";var a,n,t,x,j;function o(){return(o=u((()=>{T(),f(),d(),a=p(),n=i(({firstTabLabel:r,variant:s})=>{const{activeTab:l,handleChange:m}=_(0);return(0,a.jsxs)(e,{activeTab:l,handleChange:m,variant:s,children:[(0,a.jsx)(e.Item,{icon:(0,a.jsx)(c,{code:"menu",color:"inherit"}),label:r}),(0,a.jsx)(e.Item,{label:"Tab 2"}),(0,a.jsx)(e.Item,{label:"Tab 3"}),(0,a.jsx)(e.Item,{isDisabled:!0,label:"Tab 4"}),(0,a.jsx)(e.Item,{label:"Tab 5"}),(0,a.jsx)(e.Item,{label:"Tab 6"}),(0,a.jsx)(e.Item,{label:"Tab 7"})]})},"Template"),t={args:{firstTabLabel:"Tab 1",variant:"default"}},x={title:"Data Display/Tabs",component:e,render:n,parameters:{backgrounds:{default:"light"}},argTypes:{variant:{options:["default","contained"],control:{type:"radio"}}}},j=["Default"],t.parameters={...t.parameters,docs:{...t.parameters?.docs,source:{originalSource:`{
+  args: {
+    firstTabLabel: 'Tab 1',
+    variant: 'default'
+  }
+}`,...t.parameters?.docs?.source}}}})))()}i(o,"init_Tabs_stories");o();export{t as Default,j as __namedExportsOrder,x as default};

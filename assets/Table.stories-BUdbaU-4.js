@@ -1,0 +1,46 @@
+var v=Object.defineProperty;var i=(n,a)=>v(n,"name",{value:a,configurable:!0});import{n as b}from"./rolldown-runtime-U5DCo86l.js";import{t as _}from"./jsx-runtime-BC8B5N_x.js";import{t as d}from"./Tooltip-BOHQ55D7.js";import{t as D}from"./tooltip-CTh-3xEv.js";import{t as A}from"./Avatar-y2PK2XVT.js";import{t as S}from"./IconButton-BRcSAmD5.js";import{Ct as I,Zt as H,ct as t,lt as E,n as B,wt as M}from"./iframe-DgafIk4U.js";var e,r,m,u,g,h,C,w,x,T,R,l,j,f,s,$;function y(){return(y=b((()=>{B(),H(),I(),D(),E(),e=_(),r=["Name","Email","Role","Status","Phone","Department","Location","Actions"],m=[["John Doe","john@example.com","Developer","green","+123456789","Engineering","New York",""],["Jane Smith","jane@example.com","Designer","yellow","+987654321","Design","San Francisco",""],["Alice Johnson","alice@example.com","Manager","grey","+135792468","Management","Los Angeles",""],["Bob Brown","bob@example.com","Engineer","green","+246813579","Engineering","Chicago",""]],u=i(n=>(0,e.jsx)("svg",{fill:"currentColor",height:"24",viewBox:"0 0 24 24",width:"24",xmlns:"http://www.w3.org/2000/svg",...n,children:(0,e.jsx)("path",{d:"M11 7H13V9H11V7ZM11 11H13V17H11V11ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z"})}),"InfoOutline"),g=i(n=>(0,e.jsx)("svg",{fill:"currentColor",height:"24",viewBox:"0 0 24 24",width:"24",xmlns:"http://www.w3.org/2000/svg",...n,children:(0,e.jsx)("path",{d:"M12 8C13.1 8 14 7.1 14 6C14 4.9 13.1 4 12 4C10.9 4 10 4.9 10 6C10 7.1 10.9 8 12 8ZM12 10C10.9 10 10 10.9 10 12C10 13.1 10.9 14 12 14C13.1 14 14 13.1 14 12C14 10.9 13.1 10 12 10ZM12 16C10.9 16 10 16.9 10 18C10 19.1 10.9 20 12 20C13.1 20 14 19.1 14 18C14 16.9 13.1 16 12 16Z"})}),"MoreVertical"),h={Name:"200px",Status:"120px",Actions:"fit-content"},C=i(n=>(0,e.jsxs)("div",{style:{display:"flex",alignItems:"center",gap:"8px"},children:[(0,e.jsx)(A,{size:"small",title:n}),n]}),"renderAvatarWithTitle"),w=i(n=>{const a={green:"success",yellow:"warning",grey:"secondary"}[n]||"secondary";return(0,e.jsx)(M,{border:"rounded",color:a,size:"small",children:{green:"ACTIVE",yellow:"PENDING",grey:"DEACTIVATED"}[n]})},"renderTag"),x=i((n,a)=>{const o=r[n];return{Name:C(a),Status:w(a),Actions:T()}[o]??a},"renderContent"),T=i(()=>(0,e.jsx)(S,{children:(0,e.jsx)(g,{})}),"renderActionsButton"),R={title:"Data Display/Table",component:t,render:i(({isFixed:n,hasFixedHeader:a})=>(0,e.jsx)("div",{style:{...a&&{height:"200px",overflow:"auto"}},children:(0,e.jsxs)(t,{isFixed:n,children:[(0,e.jsx)(t.Head,{hasFixedHeader:a,children:(0,e.jsx)(t.Row,{children:r.map(o=>(0,e.jsx)(t.ColumnHeader,{dataTestId:"test",children:(0,e.jsxs)("div",{style:{display:"flex",alignItems:"center",gap:4},children:[o,o==="Status"&&(0,e.jsxs)(d,{children:[(0,e.jsx)(u,{height:16,width:16}),(0,e.jsx)(d.Content,{children:"Pending: Yellow | Active: Green | Deactivated: Grey"})]})]})},`column-header-${o}`))})}),(0,e.jsx)(t.Body,{children:m.map(o=>(0,e.jsx)(t.Row,{children:o.map((p,c)=>(0,e.jsx)(t.DataCell,{columnWidth:h[r[c]],children:x(c,p)},`column-${r[c]}-${p}`))},o.toString()))})]})}),"render")},l={args:{isFixed:!1,hasFixedHeader:!1}},j=1,f=2,s={title:"Table",component:t,render:i(()=>(0,e.jsx)("div",{style:{width:"500px",overflow:"auto"},children:(0,e.jsxs)(t,{fixedColumnCount:j,fixedEndColumnCount:f,children:[(0,e.jsx)(t.Head,{children:(0,e.jsx)(t.Row,{children:r.map(n=>(0,e.jsx)(t.ColumnHeader,{dataTestId:"test",children:(0,e.jsxs)("div",{style:{display:"flex",alignItems:"center",gap:4},children:[n,n==="Status"&&(0,e.jsxs)(d,{children:[(0,e.jsx)(u,{height:16,width:16}),(0,e.jsx)(d.Content,{children:"Pending: Yellow | Active: Green | Deactivated: Grey"})]})]})},`column-header-${n}`))})}),(0,e.jsx)(t.Body,{children:m.map(n=>(0,e.jsx)(t.Row,{children:n.map((a,o)=>(0,e.jsx)(t.DataCell,{columnWidth:h[r[o]],style:{...r[o]==="Actions"&&{minWidth:"65px"}},children:x(o,a)},`column-${r[o]}-${a}`))},n.toString()))})]})}),"render")},$=["Default","TableWithPinnedColumns"],l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  args: {
+    isFixed: false,
+    hasFixedHeader: false
+  }
+}`,...l.parameters?.docs?.source}}},s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{
+  title: 'Table',
+  component: Table,
+  render: () => <div style={{
+    width: '500px',
+    overflow: 'auto'
+  }}>
+      <Table fixedColumnCount={fixedColumnCount} fixedEndColumnCount={fixedEndColumnCount}>
+        <Table.Head>
+          <Table.Row>
+            {columns.map((column: string) => <Table.ColumnHeader dataTestId='test' key={\`column-header-\${column}\`}>
+                <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 4
+            }}>
+                  {column}
+                  {column === 'Status' && <Tooltip>
+                      <InfoOutline height={16} width={16} />
+                      <Tooltip.Content>
+                        Pending: Yellow | Active: Green | Deactivated: Grey
+                      </Tooltip.Content>
+                    </Tooltip>}
+                </div>
+              </Table.ColumnHeader>)}
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {rows.map((row: string[]) => <Table.Row key={row.toString()}>
+              {row.map((content: string, i: number) => <Table.DataCell columnWidth={columnSizes[columns[i]]} key={\`column-\${columns[i]}-\${content}\`} style={{
+            ...(columns[i] === 'Actions' && {
+              minWidth: '65px'
+            })
+          }}>
+                  {renderContent(i, content)}
+                </Table.DataCell>)}
+            </Table.Row>)}
+        </Table.Body>
+      </Table>
+    </div>
+}`,...s.parameters?.docs?.source}}}})))()}i(y,"init_Table_stories");y();export{l as Default,s as TableWithPinnedColumns,$ as __namedExportsOrder,R as default};

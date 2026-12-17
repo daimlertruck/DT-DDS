@@ -1,0 +1,1 @@
+var p=Object.defineProperty;var n=(i,o)=>p(i,"name",{value:o,configurable:!0});import{n as r}from"./rolldown-runtime-U5DCo86l.js";import{n as a}from"./Typography-DTErMdd7.js";function t(){return(t=r((()=>{a()})))()}n(t,"init_src");function m(){return(m=r((()=>{t()})))()}n(m,"init_typography");export{m as t};
