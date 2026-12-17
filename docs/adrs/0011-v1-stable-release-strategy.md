@@ -259,13 +259,13 @@ Entry criteria for 1.0.0, tracked in #320:
       describe the new rules
 - [ ] #313: each release publishes all-or-nothing
 - [ ] #314: a new push cannot cancel a release between its commit and its tags
-- [ ] #154: `addTag` fails the job on errors
-- [ ] #300 and #301: the packaging fixes that would be breaking after 1.0.0
+- [x] #154: `addTag` fails the job on errors
+- [x] #300 and #301: the packaging fixes that would be breaking after 1.0.0
 - [ ] #315: every package's API is audited, and each breaking candidate has either landed in beta
       or been accepted as the 1.0.0 API
 - [ ] #223: the accessibility audit of the components and its fixes are complete
-- [ ] #316: React peers are `^18 || ^19`, and the tests run on both
-- [ ] #229 and #230: the release notes and migration guide templates, and the beta-to-1.0.0
+- [x] #316: React peers are `^18 || ^19`, and the tests run on both
+- [x] #229 and #230: the release notes and migration guide templates, and the beta-to-1.0.0
       upgrade guide, are published
 
 The 1.0.0 cut:
