@@ -1,1 +1,0 @@
-var m=Object.defineProperty;var n=(r,o)=>m(r,"name",{value:o,configurable:!0});import{n as i}from"./rolldown-runtime-U5DCo86l.js";import{n as s}from"./Box-BVkojtHM.js";function t(){return(t=i((()=>{s()})))()}n(t,"init_src");function _(){return(_=i((()=>{t()})))()}n(_,"init_box");export{_ as t};
