@@ -63,6 +63,27 @@ jobs:
             echo "released=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Tag every package version the release commit sets
+        if: steps.release.outputs.released == 'true'
+        run: |
+          files=$(git diff --name-only HEAD^ HEAD -- 'package.json' '*/package.json')
+          while IFS= read -r file; do
+            [[ -n "$file" ]] || continue
+            manifest=$(git show "HEAD:$file")
+            name=$(jq -r '.name // ""' <<< "$manifest")
+            version=$(jq -r '.version // ""' <<< "$manifest")
+            private=$(jq -r '.private // false' <<< "$manifest")
+            previous=$(git show "HEAD^:$file" 2>/dev/null | jq -r '.version // ""' || true)
+            if [[ "$name" != @dt-dds/* || "$private" == true || -z "$version" || "$version" == 0.0.0 || "$version" == "$previous" ]]; then
+              continue
+            fi
+            tag="$name@$version"
+            if ! git tag --points-at HEAD | grep -qxF "$tag"; then
+              git tag "$tag"
+              echo "Added tag: $tag"
+            fi
+          done <<< "$files"
+
       - name: Push the release commit and its tags atomically
         if: steps.release.outputs.released == 'true'
         run: |
