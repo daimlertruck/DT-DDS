@@ -29,6 +29,39 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 2
 
+      - name: Check the release commit's tags
+        if: github.event_name == 'push'
+        run: |
+          remote_tags=$(git ls-remote --tags origin)
+          files=$(git diff --name-only "$GITHUB_SHA^" "$GITHUB_SHA" -- 'package.json' '*/package.json')
+          failed=0
+          while IFS= read -r file; do
+            [[ -n "$file" ]] || continue
+            manifest=$(git show "$GITHUB_SHA:$file")
+            name=$(jq -r '.name // ""' <<< "$manifest")
+            version=$(jq -r '.version // ""' <<< "$manifest")
+            private=$(jq -r '.private // false' <<< "$manifest")
+            previous=$(git show "$GITHUB_SHA^:$file" 2>/dev/null | jq -r '.version // ""' || true)
+            if [[ "$name" != @dt-dds/* || "$private" == true || -z "$version" || "$version" == 0.0.0 || "$version" == "$previous" ]]; then
+              continue
+            fi
+            tag="$name@$version"
+            target=$(awk -v ref="refs/tags/$tag" '$2 == ref "^{}" { peeled = $1 } $2 == ref { direct = $1 } END { print (peeled != "" ? peeled : direct) }' <<< "$remote_tags")
+            if [[ -z "$target" ]]; then
+              echo "::error::Tag $tag is missing: release commit $GITHUB_SHA sets $name to $version."
+              failed=1
+            elif [[ "$target" != "$GITHUB_SHA" ]]; then
+              echo "::error::Tag $tag points at $target, not at release commit $GITHUB_SHA."
+              failed=1
+            else
+              echo "Tag $tag points at the release commit."
+            fi
+          done <<< "$files"
+          if [[ "$failed" -ne 0 ]]; then
+            echo "::error::Not publishing: the release commit's tags are missing or misplaced."
+            exit 1
+          fi
+
       - name: Setup node
         id: setup-node
         uses: actions/setup-node@v4
