@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "issue": 314,
+  "lane": {
+    "lane": "2",
+    "name": "Full",
+    "decidedBy": "human (--lane)",
+    "confidence": 0.6
+  },
+  "base": "c526e66e9d35e23f6f0267475dda812fbabd2cd7",
+  "harness": {
+    "commit": "37f7b97a3cd3a260d7c8188ee587218015aebde9",
+    "dirty": false,
+    "claudeCode": [
+      "2.1.357"
+    ]
+  },
+  "started": "2026-12-23T15:03:30Z",
+  "handedOff": "2026-12-23T18:05:08Z",
+  "totals": {
+    "listUsd": 8.974711,
+    "reportedUsd": 8.974711,
+    "requests": 463,
+    "uncachedIn": 458,
+    "cacheWrite": 766934,
+    "cacheRead": 11452022,
+    "output": 208999,
+    "stageSeconds": 2200,
+    "toolCalls": 451
+  },
+  "stages": [
+    {
+      "stage": "gather-context",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "listUsd": 0.278062,
+      "reportedUsd": 0.278062,
+      "seconds": 101,
+      "requests": 35,
+      "uncachedIn": 26,
+      "cacheWrite": 46881,
+      "cacheRead": 315176,
+      "output": 12929
+    },
+    {
+      "stage": "check-architecture",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "listUsd": 0.501395,
+      "reportedUsd": 0.501395,
+      "seconds": 110,
+      "requests": 19,
+      "uncachedIn": 20,
+      "cacheWrite": 48295,
+      "cacheRead": 264398,
+      "output": 10348
+    },
+    {
+      "stage": "plan",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "listUsd": 2.243275,
+      "reportedUsd": 2.243275,
+      "seconds": 622,
+      "requests": 65,
+      "uncachedIn": 64,
+      "cacheWrite": 122583,
+      "cacheRead": 1889619,
+      "output": 62609
+    },
+    {
+      "stage": "implement",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "listUsd": 3.624126,
+      "reportedUsd": 3.624126,
+      "seconds": 798,
+      "requests": 174,
+      "uncachedIn": 180,
+      "cacheWrite": 240031,
+      "cacheRead": 5644656,
+      "output": 64716
+    },
+    {
+      "stage": "verify",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "listUsd": 0.804349,
+      "reportedUsd": 0.804349,
+      "seconds": 264,
+      "requests": 109,
+      "uncachedIn": 102,
+      "cacheWrite": 144304,
+      "cacheRead": 1831553,
+      "output": 26023
+    },
+    {
+      "stage": "review",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "listUsd": 1.273739,
+      "reportedUsd": 1.273739,
+      "seconds": 254,
+      "requests": 36,
+      "uncachedIn": 40,
+      "cacheWrite": 107162,
+      "cacheRead": 1248743,
+      "output": 24401
+    },
+    {
+      "stage": "pr-draft",
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "listUsd": 0.249765,
+      "reportedUsd": 0.249765,
+      "seconds": 51,
+      "requests": 25,
+      "uncachedIn": 26,
+      "cacheWrite": 57678,
+      "cacheRead": 257877,
+      "output": 7973
+    }
+  ],
+  "gates": [
+    {
+      "gate": "G1",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 239
+    },
+    {
+      "gate": "G2",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 217
+    },
+    {
+      "gate": "G3",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 166
+    },
+    {
+      "gate": "G4",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 145
+    },
+    {
+      "gate": "G5",
+      "iteration": 1,
+      "decision": "loop",
+      "waitSeconds": 88
+    },
+    {
+      "gate": "G4",
+      "iteration": 2,
+      "decision": "approve",
+      "waitSeconds": 70
+    },
+    {
+      "gate": "G5",
+      "iteration": 2,
+      "decision": "loop",
+      "waitSeconds": 4623
+    },
+    {
+      "gate": "G4",
+      "iteration": 3,
+      "decision": "approve",
+      "waitSeconds": 155
+    },
+    {
+      "gate": "G5",
+      "iteration": 3,
+      "decision": "approve",
+      "waitSeconds": 1448
+    },
+    {
+      "gate": "G6",
+      "iteration": 1,
+      "decision": "approve",
+      "waitSeconds": 217
+    },
+    {
+      "gate": "G7",
+      "iteration": 1,
+      "decision": "revise",
+      "waitSeconds": 1150
+    },
+    {
+      "gate": "G7",
+      "iteration": 2,
+      "decision": "approve",
+      "waitSeconds": 173
+    }
+  ],
+  "humanActions": 4
+}

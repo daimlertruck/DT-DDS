@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref_name }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref_name }}-${{ contains(github.event.head_commit.message, 'chore(release):') && 'release-commit' || 'versioning' }}
+  cancel-in-progress: false
 
 jobs:
   generate-version-tag:
@@ -50,9 +50,52 @@ jobs:
         run: yarn run turbo build --filter=changeset-conventional-commits --filter=release-notes
 
       - name: Bump affected packages version and tag
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          checked_out=$(git rev-parse HEAD)
           yarn changesets:ci
-          git push origin ${{ github.ref }}
-          git push origin --tags
+          if [[ "$(git rev-parse HEAD)" == "$checked_out" ]]; then
+            echo "No release commit, nothing to push."
+            echo "released=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Tag every package version the release commit sets
+        if: steps.release.outputs.released == 'true'
+        run: |
+          files=$(git diff --name-only HEAD^ HEAD -- 'package.json' '*/package.json')
+          while IFS= read -r file; do
+            [[ -n "$file" ]] || continue
+            manifest=$(git show "HEAD:$file")
+            name=$(jq -r '.name // ""' <<< "$manifest")
+            version=$(jq -r '.version // ""' <<< "$manifest")
+            private=$(jq -r '.private // false' <<< "$manifest")
+            previous=$(git show "HEAD^:$file" 2>/dev/null | jq -r '.version // ""' || true)
+            if [[ "$name" != @dt-dds/* || "$private" == true || -z "$version" || "$version" == 0.0.0 || "$version" == "$previous" ]]; then
+              continue
+            fi
+            tag="$name@$version"
+            if ! git tag --points-at HEAD | grep -qxF "$tag"; then
+              git tag "$tag"
+              echo "Added tag: $tag"
+            fi
+          done <<< "$files"
+
+      - name: Push the release commit and its tags atomically
+        if: steps.release.outputs.released == 'true'
+        run: |
+          refs=()
+          for tag in $(git tag --points-at HEAD); do
+            refs+=("refs/tags/$tag")
+          done
+          if [[ ${#refs[@]} -eq 0 ]]; then
+            echo "::error::Release commit $(git rev-parse HEAD) has no tags. Nothing was pushed."
+            exit 1
+          fi
+          if ! git push --atomic origin "HEAD:${{ github.ref }}" "${refs[@]}"; then
+            echo "::error::Push rejected: ${{ github.ref_name }} moved on. No tags were pushed; the next run releases these commits."
+            exit 1
+          fi
