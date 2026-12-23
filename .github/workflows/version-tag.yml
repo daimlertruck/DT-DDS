@@ -13,8 +13,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref_name }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref_name }}-${{ contains(github.event.head_commit.message, 'chore(release):') && 'release-commit' || 'versioning' }}
+  cancel-in-progress: false
 
 jobs:
   generate-version-tag:
